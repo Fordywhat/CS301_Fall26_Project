@@ -30,7 +30,7 @@ def encode_board(fen):
 if __name__ == "__main__":
     import csv
 
-    with open("positions.csv", newline="") as file:
+    with open("positions_1m.csv", newline="") as file:
         row = next(csv.DictReader(file))
 
     features = encode_board(row["fen"])
