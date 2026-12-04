@@ -140,6 +140,31 @@ assert torch_rng_matches
 assert python_rng_matches
 assert numpy_rng_matches
 
+# Verify mismatched experiment manifests are rejected.
+incorrect_manifest = {
+    "train": ["wrong_shard.npz"],
+    "validation": [],
+    "test": [],
+}
+
+manifest_rejected = False
+
+try:
+    load_checkpoint(
+        model,
+        optimizer,
+        checkpoint_dir=DEV_CHECKPOINT_DIR,
+        expected_manifest=incorrect_manifest,
+    )
+except RuntimeError as error:
+    manifest_rejected = (
+        "manifest does not match" in str(error)
+    )
+
+print("Incorrect manifest rejected:", manifest_rejected)
+
+assert manifest_rejected
+
 print("All checkpoint tests passed.")
 print(
     "Checkpoint location:",

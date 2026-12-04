@@ -64,6 +64,7 @@ def load_checkpoint(
     model,
     optimizer,
     checkpoint_dir=CHECKPOINT_DIR,
+    expected_manifest=None,
 ):
     """
     Restore a locally generated checkpoint.
@@ -82,6 +83,12 @@ def load_checkpoint(
         map_location="cpu",
         weights_only=False,
     )
+
+    if expected_manifest is not None:
+        if checkpoint["shard_manifest"] != expected_manifest:
+            raise RuntimeError(
+                "Checkpoint manifest does not match the current experiment."
+            )
 
     model.load_state_dict(
         checkpoint["model_state_dict"]
