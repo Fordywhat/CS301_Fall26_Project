@@ -3,3 +3,4 @@ __pycache__/
 data/sample/
 training/checkpoints/
 training/results/
+data/full_matrix/
