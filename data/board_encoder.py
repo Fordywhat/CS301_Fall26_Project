@@ -1,31 +1,25 @@
+import numpy as np
+
 def encode_board(fen):
-    board, turn, castling, en_passant = fen.split()[:4]
+    matrix = np.zeros((8, 8, 6), dtype=np.int8)
 
-    features = [0] * 837
-    pieces = "PNBRQKpnbrqk"
+    pieces = "pnbrqk"
+    board = fen.split()[0]
 
-    for rank, row in enumerate(reversed(board.split("/"))):
-        file = 0
+    for row, rank in enumerate(board.split("/")):
+        col = 0
 
-        for piece in row:
+        for piece in rank:
             if piece.isdigit():
-                file += int(piece)
+                col += int(piece)
             else:
-                square = rank * 8 + file
-                features[pieces.index(piece) * 64 + square] = 1
-                file += 1
+                channel = pieces.index(piece.lower())
+                value = 1 if piece.isupper() else -1
 
-    features[768] = int(turn == "w")
+                matrix[row, col, channel] = value
+                col += 1
 
-    for i, right in enumerate("KQkq"):
-        features[769 + i] = int(right in castling)
-
-    if en_passant != "-":
-        file = ord(en_passant[0]) - ord("a")
-        rank = int(en_passant[1]) - 1
-        features[773 + rank * 8 + file] = 1
-
-    return features
+    return matrix
 
 if __name__ == "__main__":
     import csv
@@ -33,8 +27,9 @@ if __name__ == "__main__":
     with open("positions.csv", newline="") as file:
         row = next(csv.DictReader(file))
 
-    features = encode_board(row["fen"])
+    matrix = encode_board(row["fen"])
 
-    print("FEN:", row["fen"])
-    print("Number of features:", len(features))
+    print("Shape:", matrix.shape)
+    print("Pawn matrix:")
+    print(matrix[:, :, 0])
     print("Evaluation:", row["evaluation"])

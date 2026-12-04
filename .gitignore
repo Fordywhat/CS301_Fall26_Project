@@ -1,0 +1,44 @@
+# Python virtual environments
+.venv/
+.venv312/
+venv/
+env/
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Raw datasets
+lichess_raw/
+
+# Processed datasets
+*.csv
+*.csv.gz
+*.npz
+*.npy
+*.parquet
+
+# Full dataset directories
+positions_full/
+positions_matrix_full/
+
+# Checkpoints and temporary files
+*.pkl
+*.tmp
+*.part
+duckdb_temp/
+
+# Environment variables and credentials
+.env
+.env.*
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
