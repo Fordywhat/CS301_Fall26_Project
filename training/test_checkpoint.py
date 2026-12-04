@@ -8,6 +8,9 @@ from checkpoint import (
     load_checkpoint,
     CHECKPOINT_PATH,
 )
+from pathlib import Path
+
+DEV_CHECKPOINT_DIR = Path("training/checkpoints/dev_training")
 
 torch.manual_seed(301)
 
@@ -51,6 +54,7 @@ save_checkpoint(
     next_shard=1,
     shard_manifest=manifest,
     history=history,
+    checkpoint_dir=DEV_CHECKPOINT_DIR,
 )
 
 # Deliberately modify the model weights.
@@ -62,6 +66,7 @@ with torch.no_grad():
 checkpoint = load_checkpoint(
     model,
     optimizer,
+    checkpoint_dir=DEV_CHECKPOINT_DIR,
 )
 
 # Verify exact restoration.
@@ -136,4 +141,7 @@ assert python_rng_matches
 assert numpy_rng_matches
 
 print("All checkpoint tests passed.")
-print("Checkpoint location:", CHECKPOINT_PATH)
+print(
+    "Checkpoint location:",
+    DEV_CHECKPOINT_DIR / "latest_checkpoint.pt"
+)

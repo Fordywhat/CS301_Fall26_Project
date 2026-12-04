@@ -17,6 +17,7 @@ def save_checkpoint(
     next_shard,
     shard_manifest,
     history,
+    checkpoint_dir=CHECKPOINT_DIR,
 ):
     """
     Save everything needed to resume training.
@@ -25,7 +26,9 @@ def save_checkpoint(
     to process within the current epoch.
     """
 
-    CHECKPOINT_DIR.mkdir(
+    checkpoint_dir = Path(checkpoint_dir)
+
+    checkpoint_dir.mkdir(
         parents=True,
         exist_ok=True
     )
@@ -42,13 +45,13 @@ def save_checkpoint(
         "numpy_rng_state": np.random.get_state(),
     }
 
-    temporary_path = CHECKPOINT_DIR / "checkpoint.tmp"
+    temporary_path = checkpoint_dir / "checkpoint.tmp"
 
     torch.save(checkpoint, temporary_path)
 
     os.replace(
         temporary_path,
-        CHECKPOINT_PATH
+        checkpoint_dir / "latest_checkpoint.pt"
     )
 
     print(
@@ -57,19 +60,25 @@ def save_checkpoint(
     )
 
 
-def load_checkpoint(model, optimizer):
+def load_checkpoint(
+    model,
+    optimizer,
+    checkpoint_dir=CHECKPOINT_DIR,
+):
     """
     Restore a locally generated checkpoint.
 
     Returns None if no checkpoint exists.
     """
 
-    if not CHECKPOINT_PATH.exists():
+    checkpoint_path = Path(checkpoint_dir) / "latest_checkpoint.pt"
+
+    if not checkpoint_path.exists():
         print("No existing checkpoint found.")
         return None
 
     checkpoint = torch.load(
-        CHECKPOINT_PATH,
+        checkpoint_path,
         map_location="cpu",
         weights_only=False,
     )
