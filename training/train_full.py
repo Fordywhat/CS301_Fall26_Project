@@ -446,40 +446,5 @@ def main():
     print()
     print("Training complete.")
 
-    if args.mode == "full":
-        print("Evaluating final held-out test set...")
-
-        best = torch.load(
-            best_path,
-            map_location="cpu",
-            weights_only=True,
-        )
-
-        model.load_state_dict(best["model_state_dict"])
-
-        test_metrics = evaluate(
-            model,
-            loss_function,
-            manifest["test"],
-        )
-
-        results_path = directory / "final_results.json"
-
-        with open(results_path, "w", encoding="utf-8") as f:
-            json.dump(
-                {
-                    "best_epoch": best["epoch"],
-                    "test_metrics": test_metrics,
-                    "history": history,
-                    "manifest": manifest,
-                },
-                f,
-                indent=2,
-            )
-
-        print("Final test results:", test_metrics)
-        print("Results saved:", results_path)
-
-
 if __name__ == "__main__":
     main()
