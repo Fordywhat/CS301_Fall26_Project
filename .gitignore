@@ -1,3 +1,5 @@
 .venv/
 __pycache__/
 data/sample/
+training/checkpoints/
+training/results/
