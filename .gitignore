@@ -4,3 +4,4 @@ data/sample/
 training/checkpoints/
 training/results/
 data/full_matrix/
+training/train_full_backup.py
