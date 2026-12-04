@@ -1,9 +1,13 @@
+import json
 import random
 from pathlib import Path
 
 SEED = 301
 
 DATA_DIR = Path("data/full_matrix")
+MANIFEST_PATH = Path(
+    "training/checkpoints/full_training/shard_manifest.json"
+)
 
 TRAIN_FRACTION = 0.80
 VAL_FRACTION = 0.10
@@ -44,6 +48,39 @@ def split_shards(shards):
 
     return train_shards, val_shards, test_shards
 
+def save_manifest(train_shards, val_shards, test_shards):
+    """Save the exact shard assignments for reproducibility."""
+
+    manifest = {
+        "seed": SEED,
+        "train": [p.name for p in train_shards],
+        "validation": [p.name for p in val_shards],
+        "test": [p.name for p in test_shards],
+    }
+
+    MANIFEST_PATH.parent.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    if MANIFEST_PATH.exists():
+        with open(MANIFEST_PATH, "r", encoding="utf-8") as file:
+            existing = json.load(file)
+
+        if existing != manifest:
+            raise RuntimeError(
+                "Existing shard manifest differs from the "
+                "current dataset partition. Refusing to overwrite it."
+            )
+
+        print("Existing shard manifest verified.")
+    else:
+        with open(MANIFEST_PATH, "w", encoding="utf-8") as file:
+            json.dump(manifest, file, indent=2)
+
+        print("Shard manifest saved.")
+
+    return manifest
 
 if __name__ == "__main__":
 
@@ -52,6 +89,13 @@ if __name__ == "__main__":
     train_shards, val_shards, test_shards = (
         split_shards(shards)
     )
+
+    manifest = save_manifest(
+    train_shards,
+    val_shards,
+    test_shards
+)
+
 
     print("FULL DATASET CONFIGURATION")
     print("--------------------------")
