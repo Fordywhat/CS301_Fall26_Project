@@ -79,7 +79,7 @@ class NeuralEvaluation:
         checkpoint = torch.load(
             model_path,
             map_location=self.device,
-            weights_only=True,
+            weights_only=False
         )
 
         # Supports both weights-only exports and
