@@ -4,8 +4,8 @@ from training.evaluation import NeuralEvaluation
 
 
 MODEL_PATH = (
-    "training/results/exported_models/"
-    "best_model_weights.pt"
+    "training/epoch_snapshots/epoch_10/"
+    "latest_checkpoint.pt"
 )
 
 

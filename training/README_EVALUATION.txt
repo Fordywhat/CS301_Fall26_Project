@@ -17,13 +17,13 @@ OUTPUT FILES:
 RUNNING TESTS:
 Run from the repository root with the project's virtual environment activated.
 - Epoch 7 vs random (5 games):
-  python -m testing.run_matches --opponent random --model training/checkpoints/full_training/epoch_snapshots/epoch_07/latest_checkpoint.pt --games 5 --depth 2 --seed 301 --output testing/results/epoch7_vs_random.csv
+  python -m testing.run_matches --opponent random --model training/epoch_snapshots/epoch_07/latest_checkpoint.pt --games 5 --depth 2 --seed 301 --output testing/results/epoch7_vs_random.csv
 - Epoch 7 vs Epoch 10 (5 games):
-  python -m testing.run_matches --opponent epoch --model training/checkpoints/full_training/epoch_snapshots/epoch_07/latest_checkpoint.pt --opponent-model training/checkpoints/full_training/epoch_snapshots/epoch_10/latest_checkpoint.pt --games 5 --depth 2 --output testing/results/epoch7_vs_epoch10.csv
+  python -m testing.run_matches --opponent epoch --model training/epoch_snapshots/epoch_07/latest_checkpoint.pt --opponent-model training/epoch_snapshots/epoch_10/latest_checkpoint.pt --games 5 --depth 2 --output testing/results/epoch7_vs_epoch10.csv
 Choose a NEW --output filename when rerunning; the runner deliberately refuses to overwrite existing results.
 
 PRELIMINARY FINDINGS:
 The two epoch-comparison runs completed ten games in total, all won by Epoch 10. Comparison of their recorded moves_uci fields confirmed only two unique move sequences, one for each assignment of playing colors, each repeated five times. Thus the ten matches are not ten independent game trajectories. The results establish functioning checkpoint comparison and an advantage for Epoch 10 in these two tested trajectories, not a general or statistically established superiority. The five Epoch 7 vs random wins demonstrate basic gameplay functionality against a weak baseline, not competitive playing strength.
 
 EVALUATION HANDOFF:
-The testing team can use exported weights-only models under training/results/exported_models/ or trusted epoch checkpoints under training/checkpoints/full_training/epoch_snapshots/. Keep the model architecture, board encoding, and evaluation scale consistent with training. Use the CSV move histories to audit games and detect duplicates. For stronger comparisons, vary starting positions, alternate colors, and report distinct trajectories separately from repeated runs. Large datasets and full checkpoints should not be committed to Git without reviewing repository size limits and release-asset practices.
+The included trusted epoch checkpoints are under training/epoch_snapshots/. Keep the model architecture, board encoding, and evaluation scale consistent with training. Use the CSV move histories to audit games and detect duplicates. For stronger comparisons, vary starting positions, alternate colors, and report distinct trajectories separately from repeated runs. Large datasets and full checkpoints should not be committed to Git without reviewing repository size limits and release-asset practices.

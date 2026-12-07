@@ -86,7 +86,11 @@ def play_game(number, opponent, primary, secondary, depth, max_plies, rng, model
 def main():
     parser = argparse.ArgumentParser(description="Compare trained chess evaluator with baseline or another epoch.")
     parser.add_argument("--opponent", choices=["random", "material", "epoch"], default="random")
-    parser.add_argument("--model", type=Path, default=Path("training/results/exported_models/best_model_weights.pt"))
+    parser.add_argument(
+        "--model",
+        type=Path,
+        default=Path("training/epoch_snapshots/epoch_10/latest_checkpoint.pt"),
+    )
     parser.add_argument("--opponent-model", type=Path)
     parser.add_argument("--games", type=int, default=5)
     parser.add_argument("--depth", type=int, default=2)

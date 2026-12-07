@@ -1,8 +1,8 @@
-import chess
+from pathlib import Path
 
+import chess
 import numpy as np
 import torch
-from pathlib import Path
 
 from training.model import ChessEvaluationNet
 
@@ -28,12 +28,6 @@ def MaterialEvaluation(board: chess.Board) -> float:
             score -= value
 
     return score
-
-import numpy as np
-import torch
-from pathlib import Path
-
-from training.model import ChessEvaluationNet
 
 
 def encode_board_matrix(board: chess.Board):
@@ -71,6 +65,13 @@ class NeuralEvaluation:
     """
 
     def __init__(self, model_path):
+
+        model_path = Path(model_path)
+
+        if not model_path.is_file():
+            raise FileNotFoundError(
+                f"Neural-network checkpoint not found: {model_path}"
+            )
 
         self.device = torch.device("cpu")
 

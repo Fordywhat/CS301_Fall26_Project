@@ -20,5 +20,4 @@ Project Roadmap/Overview: https://docs.google.com/document/d/1VNjpmIOQ8XpuzNB547
 
 Evaluation Summary: https://docs.google.com/document/d/1AAJJm3SN9MrZNn6jnJoj8i1XUD2LsaljLl0B6aGlnAU/edit?usp=sharing
 
-
 Full Torch Trainings by Epoch: https://drive.google.com/file/d/1oySkzaJfr9AubB-Vzj32Zjy0g8emlvwL/view?usp=sharing
